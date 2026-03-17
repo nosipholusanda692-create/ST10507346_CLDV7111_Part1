@@ -1,0 +1,106 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-speedometer2"></i> Dashboard</h2>
+    <span class="text-muted">Welcome, Booking Specialist</span>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm text-white bg-primary">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title mb-0">Total Venues</h6>
+                    <h2 class="mt-1 mb-0">@ViewData["VenueCount"]</h2>
+                </div>
+                <i class="bi bi-building fs-1 opacity-50"></i>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <a asp-controller="Venue" asp-action="Index" class="text-white text-decoration-none small">
+                    View all venues <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm text-white bg-success">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title mb-0">Total Events</h6>
+                    <h2 class="mt-1 mb-0">@ViewData["EventCount"]</h2>
+                </div>
+                <i class="bi bi-calendar3 fs-1 opacity-50"></i>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <a asp-controller="Event" asp-action="Index" class="text-white text-decoration-none small">
+                    View all events <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm text-white bg-warning">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title mb-0">Total Bookings</h6>
+                    <h2 class="mt-1 mb-0">@ViewData["BookingCount"]</h2>
+                </div>
+                <i class="bi bi-journal-check fs-1 opacity-50"></i>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <a asp-controller="Booking" asp-action="Index" class="text-white text-decoration-none small">
+                    View all bookings <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row">
+    <div class="col-12 mb-3">
+        <h5>Quick Actions</h5>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center py-4">
+                <i class="bi bi-building fs-1 text-primary mb-3 d-block"></i>
+                <h5>Manage Venues</h5>
+                <p class="text-muted small">Add, edit, or remove venues from the system.</p>
+                <a asp-controller="Venue" asp-action="Create" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus"></i> Add Venue
+                </a>
+                <a asp-controller="Venue" asp-action="Index" class="btn btn-outline-primary btn-sm ms-1">View All</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center py-4">
+                <i class="bi bi-calendar3 fs-1 text-success mb-3 d-block"></i>
+                <h5>Manage Events</h5>
+                <p class="text-muted small">Schedule events and assign venues when available.</p>
+                <a asp-controller="Event" asp-action="Create" class="btn btn-success btn-sm">
+                    <i class="bi bi-plus"></i> Add Event
+                </a>
+                <a asp-controller="Event" asp-action="Index" class="btn btn-outline-success btn-sm ms-1">View All</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center py-4">
+                <i class="bi bi-journal-check fs-1 text-warning mb-3 d-block"></i>
+                <h5>Manage Bookings</h5>
+                <p class="text-muted small">Create and manage venue bookings for customers.</p>
+                <a asp-controller="Booking" asp-action="Create" class="btn btn-warning btn-sm">
+                    <i class="bi bi-plus"></i> New Booking
+                </a>
+                <a asp-controller="Booking" asp-action="Index" class="btn btn-outline-warning btn-sm ms-1">View All</a>
+            </div>
+        </div>
+    </div>
+</div>
