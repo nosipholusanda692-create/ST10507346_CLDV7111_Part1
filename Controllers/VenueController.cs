@@ -18,7 +18,7 @@ namespace EventEase.Controllers
         }
 
         // GET: Venue
-        public async Task<IActionResult> Index(string searchString)
+        public async Task<IActionResult> Index(string searchString, bool? isAvailable)
         {
             var venues = _context.Venues.AsQueryable();
 
@@ -29,7 +29,15 @@ namespace EventEase.Controllers
                     v.Location.Contains(searchString));
             }
 
+            // Filter by availability
+            if (isAvailable.HasValue)
+            {
+                venues = venues.Where(v => v.IsAvailable == isAvailable.Value);
+            }
+
             ViewData["CurrentFilter"] = searchString;
+            ViewData["IsAvailable"] = isAvailable;
+
             return View(await venues.ToListAsync());
         }
 
@@ -37,11 +45,9 @@ namespace EventEase.Controllers
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
-
             var venue = await _context.Venues
                 .Include(v => v.Bookings)
                 .FirstOrDefaultAsync(m => m.VenueId == id);
-
             if (venue == null) return NotFound();
             return View(venue);
         }
@@ -53,21 +59,15 @@ namespace EventEase.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
-            [Bind("VenueId,VenueName,Location,Capacity")] Venue venue,
+            [Bind("VenueId,VenueName,Location,Capacity,IsAvailable")] Venue venue,
             IFormFile? imageFile)
         {
             if (ModelState.IsValid)
             {
                 if (imageFile != null && imageFile.Length > 0)
-                {
-                    // Upload to Azure Blob Storage
                     venue.ImageUrl = await _blobService.UploadImageAsync(imageFile);
-                }
                 else
-                {
-                    // Use placeholder if no image uploaded
                     venue.ImageUrl = $"https://placehold.co/600x400?text={Uri.EscapeDataString(venue.VenueName)}";
-                }
 
                 _context.Add(venue);
                 await _context.SaveChangesAsync();
@@ -91,34 +91,27 @@ namespace EventEase.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
             int id,
-            [Bind("VenueId,VenueName,Location,Capacity,ImageUrl")] Venue venue,
+            [Bind("VenueId,VenueName,Location,Capacity,ImageUrl,IsAvailable")] Venue venue,
             IFormFile? imageFile)
         {
             if (id != venue.VenueId) return NotFound();
-
             if (ModelState.IsValid)
             {
                 try
                 {
                     if (imageFile != null && imageFile.Length > 0)
                     {
-                        // Delete old image from blob if it was stored there
-                        if (!string.IsNullOrEmpty(venue.ImageUrl) &&
-                            venue.ImageUrl.Contains("blob.core.windows.net"))
-                        {
+                        if (!string.IsNullOrEmpty(venue.ImageUrl) && venue.ImageUrl.Contains("blob.core.windows.net"))
                             await _blobService.DeleteImageAsync(venue.ImageUrl);
-                        }
-                        // Upload new image
                         venue.ImageUrl = await _blobService.UploadImageAsync(imageFile);
                     }
-
                     _context.Update(venue);
                     await _context.SaveChangesAsync();
                     TempData["Success"] = "Venue updated successfully!";
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!VenueExists(venue.VenueId)) return NotFound();
+                    if (!_context.Venues.Any(e => e.VenueId == venue.VenueId)) return NotFound();
                     else throw;
                 }
                 return RedirectToAction(nameof(Index));
@@ -146,24 +139,16 @@ namespace EventEase.Controllers
                 TempData["Error"] = "Cannot delete this venue because it has existing bookings.";
                 return RedirectToAction(nameof(Index));
             }
-
             var venue = await _context.Venues.FindAsync(id);
             if (venue != null)
             {
-                // Delete image from blob storage
-                if (!string.IsNullOrEmpty(venue.ImageUrl) &&
-                    venue.ImageUrl.Contains("blob.core.windows.net"))
-                {
+                if (!string.IsNullOrEmpty(venue.ImageUrl) && venue.ImageUrl.Contains("blob.core.windows.net"))
                     await _blobService.DeleteImageAsync(venue.ImageUrl);
-                }
                 _context.Venues.Remove(venue);
                 await _context.SaveChangesAsync();
                 TempData["Success"] = "Venue deleted successfully!";
             }
             return RedirectToAction(nameof(Index));
         }
-
-        private bool VenueExists(int id) =>
-            _context.Venues.Any(e => e.VenueId == id);
     }
 }

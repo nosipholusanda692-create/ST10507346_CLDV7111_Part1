@@ -22,6 +22,12 @@ namespace EventEase.Models
         [Display(Name = "Image URL")]
         public string? ImageUrl { get; set; }
 
+        [Display(Name = "Event Type")]
+        public int? EventTypeId { get; set; }
+
+        // Navigation property
+        public EventType? EventType { get; set; }
+
         // Foreign Key (optional - event can exist without a venue yet)
         [Display(Name = "Venue")]
         public int? VenueId { get; set; }

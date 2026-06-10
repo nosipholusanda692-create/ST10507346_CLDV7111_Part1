@@ -17,7 +17,7 @@ namespace EventEase.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.0")
+                .HasAnnotation("ProductVersion", "10.0.0")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -68,6 +68,9 @@ namespace EventEase.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<int?>("EventTypeId")
+                        .HasColumnType("int");
+
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
 
@@ -75,6 +78,8 @@ namespace EventEase.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("EventId");
+
+                    b.HasIndex("EventTypeId");
 
                     b.HasIndex("VenueId");
 
@@ -99,6 +104,78 @@ namespace EventEase.Migrations
                         });
                 });
 
+            modelBuilder.Entity("EventEase.Models.EventType", b =>
+                {
+                    b.Property<int>("EventTypeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EventTypeId"));
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("EventTypeId");
+
+                    b.ToTable("EventTypes");
+
+                    b.HasData(
+                        new
+                        {
+                            EventTypeId = 1,
+                            Description = "Live music performances",
+                            Name = "Concert"
+                        },
+                        new
+                        {
+                            EventTypeId = 2,
+                            Description = "Business and professional gatherings",
+                            Name = "Conference"
+                        },
+                        new
+                        {
+                            EventTypeId = 3,
+                            Description = "Wedding ceremonies and receptions",
+                            Name = "Wedding"
+                        },
+                        new
+                        {
+                            EventTypeId = 4,
+                            Description = "Art, trade, and product exhibitions",
+                            Name = "Exhibition"
+                        },
+                        new
+                        {
+                            EventTypeId = 5,
+                            Description = "Sporting events and competitions",
+                            Name = "Sports"
+                        },
+                        new
+                        {
+                            EventTypeId = 6,
+                            Description = "Corporate functions and team events",
+                            Name = "Corporate"
+                        },
+                        new
+                        {
+                            EventTypeId = 7,
+                            Description = "Cultural and entertainment festivals",
+                            Name = "Festival"
+                        },
+                        new
+                        {
+                            EventTypeId = 8,
+                            Description = "Private celebrations and parties",
+                            Name = "Private Party"
+                        });
+                });
+
             modelBuilder.Entity("EventEase.Models.Venue", b =>
                 {
                     b.Property<int>("VenueId")
@@ -112,6 +189,9 @@ namespace EventEase.Migrations
 
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Location")
                         .IsRequired()
@@ -133,6 +213,7 @@ namespace EventEase.Migrations
                             VenueId = 1,
                             Capacity = 500,
                             ImageUrl = "https://placehold.co/600x400?text=Grand+Hall",
+                            IsAvailable = true,
                             Location = "123 Main Street, Johannesburg",
                             VenueName = "Grand Hall"
                         },
@@ -141,6 +222,7 @@ namespace EventEase.Migrations
                             VenueId = 2,
                             Capacity = 200,
                             ImageUrl = "https://placehold.co/600x400?text=Sunset+Pavilion",
+                            IsAvailable = true,
                             Location = "45 Park Lane, Cape Town",
                             VenueName = "Sunset Pavilion"
                         },
@@ -149,6 +231,7 @@ namespace EventEase.Migrations
                             VenueId = 3,
                             Capacity = 350,
                             ImageUrl = "https://placehold.co/600x400?text=Ocean+View+Centre",
+                            IsAvailable = true,
                             Location = "7 Beachfront Road, Durban",
                             VenueName = "Ocean View Centre"
                         });
@@ -175,9 +258,15 @@ namespace EventEase.Migrations
 
             modelBuilder.Entity("EventEase.Models.Event", b =>
                 {
+                    b.HasOne("EventEase.Models.EventType", "EventType")
+                        .WithMany("Events")
+                        .HasForeignKey("EventTypeId");
+
                     b.HasOne("EventEase.Models.Venue", "Venue")
                         .WithMany("Events")
                         .HasForeignKey("VenueId");
+
+                    b.Navigation("EventType");
 
                     b.Navigation("Venue");
                 });
@@ -185,6 +274,11 @@ namespace EventEase.Migrations
             modelBuilder.Entity("EventEase.Models.Event", b =>
                 {
                     b.Navigation("Bookings");
+                });
+
+            modelBuilder.Entity("EventEase.Models.EventType", b =>
+                {
+                    b.Navigation("Events");
                 });
 
             modelBuilder.Entity("EventEase.Models.Venue", b =>

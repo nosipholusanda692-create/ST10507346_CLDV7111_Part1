@@ -25,31 +25,32 @@
                         <input asp-for="EventName" class="form-control" />
                         <span asp-validation-for="EventName" class="text-danger small"></span>
                     </div>
-
                     <div class="mb-3">
                         <label asp-for="EventDate" class="form-label fw-bold"></label>
                         <input asp-for="EventDate" class="form-control" type="date" />
                         <span asp-validation-for="EventDate" class="text-danger small"></span>
                     </div>
-
+                    <div class="mb-3">
+                        <label asp-for="EventTypeId" class="form-label fw-bold"></label>
+                        <select asp-for="EventTypeId" class="form-select" asp-items="ViewBag.EventTypeId">
+                            <option value="">-- Select Event Type --</option>
+                        </select>
+                    </div>
                     <div class="mb-3">
                         <label asp-for="Description" class="form-label fw-bold"></label>
                         <textarea asp-for="Description" class="form-control" rows="3"></textarea>
                     </div>
-
                     <div class="mb-3">
                         <label asp-for="VenueId" class="form-label fw-bold"></label>
                         <select asp-for="VenueId" class="form-select" asp-items="ViewBag.VenueId">
                             <option value="">-- No venue assigned --</option>
                         </select>
                     </div>
-
                     <div class="mb-3">
                         <label class="form-label fw-bold">Replace Image</label>
                         <input type="file" name="imageFile" class="form-control" accept="image/*" id="imageFileInput" />
-                        <div class="form-text">Upload a new image to replace the current one. Leave blank to keep existing.</div>
+                        <div class="form-text">Leave blank to keep existing image.</div>
                     </div>
-
                     <div class="d-flex gap-2">
                         <button type="submit" class="btn btn-warning">
                             <i class="bi bi-check-circle"></i> Update Event
@@ -60,16 +61,13 @@
             </div>
         </div>
     </div>
-
     <div class="col-md-6">
         <div class="card border-0 shadow-sm">
             <div class="card-body p-4">
                 <h6 class="fw-bold mb-3"><i class="bi bi-image"></i> Current Image</h6>
-                <img id="imagePreview" src="@Model.ImageUrl"
-                     class="img-fluid rounded"
+                <img id="imagePreview" src="@Model.ImageUrl" class="img-fluid rounded"
                      style="max-height:250px; object-fit:cover; width:100%;"
-                     onerror="this.src='https://placehold.co/600x400?text=No+Image'"
-                     alt="Current Image" />
+                     onerror="this.src='https://placehold.co/600x400?text=No+Image'" />
             </div>
         </div>
     </div>

@@ -19,6 +19,9 @@ namespace EventEase.Models
         [Range(1, 100000)]
         public int Capacity { get; set; }
 
+        [Display(Name = "Available")]
+        public bool IsAvailable { get; set; } = true;
+
         [Display(Name = "Image URL")]
         public string? ImageUrl { get; set; }
 

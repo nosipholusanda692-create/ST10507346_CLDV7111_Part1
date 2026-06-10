@@ -13,6 +13,7 @@ namespace EventEase.Data
         public DbSet<Venue> Venues { get; set; }
         public DbSet<Event> Events { get; set; }
         public DbSet<Booking> Bookings { get; set; }
+        public DbSet<EventType> EventTypes { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -45,6 +46,17 @@ namespace EventEase.Data
                     ImageUrl = "https://placehold.co/600x400?text=Ocean+View+Centre"
                 }
             );
+            //seed placeholder data for EventTypes
+            modelBuilder.Entity<EventType>().HasData(
+    new EventType { EventTypeId = 1, Name = "Concert", Description = "Live music performances" },
+    new EventType { EventTypeId = 2, Name = "Conference", Description = "Business and professional gatherings" },
+    new EventType { EventTypeId = 3, Name = "Wedding", Description = "Wedding ceremonies and receptions" },
+    new EventType { EventTypeId = 4, Name = "Exhibition", Description = "Art, trade, and product exhibitions" },
+    new EventType { EventTypeId = 5, Name = "Sports", Description = "Sporting events and competitions" },
+    new EventType { EventTypeId = 6, Name = "Corporate", Description = "Corporate functions and team events" },
+    new EventType { EventTypeId = 7, Name = "Festival", Description = "Cultural and entertainment festivals" },
+    new EventType { EventTypeId = 8, Name = "Private Party", Description = "Private celebrations and parties" }
+);
 
             // Seed placeholder data for Events
             modelBuilder.Entity<Event>().HasData(

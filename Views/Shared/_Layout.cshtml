@@ -27,18 +27,11 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Home" asp-action="Index">Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Venue" asp-action="Index">Venues</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Event" asp-action="Index">Events</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-controller="Booking" asp-action="Index">Bookings</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Venue" asp-action="Index">Venues</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Event" asp-action="Index">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Booking" asp-action="Index">Bookings</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="EventType" asp-action="Index">Event Types</a></li>
                 </ul>
             </div>
         </div>
@@ -67,6 +60,11 @@
                     <li class="nav-item mb-1">
                         <a class="nav-link" asp-controller="Booking" asp-action="Index">
                             <i class="bi bi-journal-check"></i> Bookings
+                        </a>
+                    </li>
+                    <li class="nav-item mb-1">
+                        <a class="nav-link" asp-controller="EventType" asp-action="Index">
+                            <i class="bi bi-tags"></i> Event Types
                         </a>
                     </li>
                     <hr class="text-secondary" />
@@ -104,7 +102,6 @@
                         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
                 }
-
                 @RenderBody()
             </main>
         </div>
